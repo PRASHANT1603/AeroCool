@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { createQuotation, listQuotations, updateQuotation } from "../controllers/quotation.controller.js";
+import { requireAdmin } from "../middleware/auth.middleware.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+const router = Router();
+router.use(requireAdmin);
+router.get("/", asyncHandler(listQuotations));
+router.post("/", asyncHandler(createQuotation));
+router.patch("/:id", asyncHandler(updateQuotation));
+export default router;

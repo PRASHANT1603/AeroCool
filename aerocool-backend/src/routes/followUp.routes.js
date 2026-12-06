@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { createFollowUp, listFollowUps, updateFollowUp } from "../controllers/followUp.controller.js";
+import { requireAdmin } from "../middleware/auth.middleware.js";
+import { asyncHandler } from "../utils/asyncHandler.js";
+const router = Router();
+router.use(requireAdmin);
+router.get("/", asyncHandler(listFollowUps));
+router.post("/", asyncHandler(createFollowUp));
+router.patch("/:id", asyncHandler(updateFollowUp));
+export default router;
